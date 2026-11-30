@@ -1,0 +1,13 @@
+name: Validatore HTML
+# Segnala, non blocca: la pubblicazione la fa GitHub Pages dal ramo main.
+on: [push]
+jobs:
+  valida:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npx --yes html-validate@9.7.1 "**/*.html"
